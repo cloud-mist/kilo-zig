@@ -35,7 +35,9 @@ fn readChar(buf: []u8) !usize {
 // ------------ panic handler ------------
 //
 pub const panic = std.debug.FullPanic(crashed);
+//  disable the rawmode, then panic.
 fn crashed(msg: []const u8, trace: ?usize) noreturn {
+    linux.disableRawMode(orig_termios);
     std.debug.defaultPanic(msg, trace);
 }
 //
